@@ -257,8 +257,8 @@ const Index = () => {
               ].map((t, i) => (
                 <div key={i} className="flex flex-col items-center gap-1 px-2 text-center">
                   <t.icon className="h-4 w-4 text-primary" strokeWidth={1.8} />
-                  <p className="text-[10px] font-bold leading-tight text-primary">{t.title}</p>
-                  <p className="text-[9px] leading-tight text-muted-foreground">{t.sub}</p>
+                  <p className="text-sm font-bold leading-tight text-primary">{t.title}</p>
+                  <p className="text-xs leading-snug text-muted-foreground">{t.sub}</p>
                 </div>
               ))}
             </div>
