@@ -25,6 +25,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -58,6 +59,7 @@ export type Database = {
           open_time: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           close_time?: string | null
           created_at?: string
@@ -99,6 +101,7 @@ export type Database = {
           state: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           country?: string
           created_at?: string
@@ -133,8 +136,9 @@ export type Database = {
           total_points: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          available_points?: number | null
+          available_points?: never
           created_at?: string
           customer_id: string
           distributor_id: string
@@ -145,7 +149,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          available_points?: number | null
+          available_points?: never
           created_at?: string
           customer_id?: string
           distributor_id?: string
@@ -176,6 +180,7 @@ export type Database = {
           min_quantity: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           discount_percent: number
@@ -238,6 +243,7 @@ export type Database = {
           whatsapp: string | null
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           accepts_card?: boolean | null
           accepts_cash?: boolean | null
@@ -324,6 +330,7 @@ export type Database = {
           reward_threshold: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -372,6 +379,7 @@ export type Database = {
           status: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id: string
@@ -424,6 +432,7 @@ export type Database = {
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -477,6 +486,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           brands_data?: Json | null
           business_hours_data?: Json | null
@@ -513,6 +523,7 @@ export type Database = {
           total_price: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -584,6 +595,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           change_for?: number | null
           container_year_end?: number | null
@@ -673,6 +685,7 @@ export type Database = {
           subscription_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -722,6 +735,7 @@ export type Database = {
           sort_order: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand_id?: string | null
           created_at?: string
@@ -783,6 +797,7 @@ export type Database = {
           updated_at: string
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           city?: string | null
@@ -836,6 +851,7 @@ export type Database = {
           status: Database["public"]["Enums"]["subscription_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           canceled_at?: string | null
           created_at?: string
@@ -877,6 +893,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -896,8 +913,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      check_expired_subscriptions: { Args: never; Returns: undefined }
-      check_expiring_subscriptions: { Args: never; Returns: undefined }
+      check_expired_subscriptions: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      check_expiring_subscriptions: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       has_active_subscription: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {
@@ -906,7 +929,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      notify_scheduled_orders_today: { Args: never; Returns: undefined }
+      notify_scheduled_orders_today: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       redeem_loyalty_points: {
         Args: {
           p_customer_id: string
