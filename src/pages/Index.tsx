@@ -122,10 +122,8 @@ const Index = () => {
               style={{ background: "var(--gradient-water)" }}
             >
               <div className="relative z-10 max-w-[62%]">
-                <h1 className="font-display text-[22px] font-bold leading-tight text-primary-foreground">
-                  Água pura,
-                  <br /> qualidade que
-                  <br /> você sente!
+                <h1 className="w-full font-display text-[22px] font-bold leading-tight text-primary-foreground">
+                  Água pura, qualidade que você sente!
                 </h1>
                 <div className="mt-4 flex items-start gap-2">
                   <Droplets className="h-4 w-4 shrink-0 text-accent" />
