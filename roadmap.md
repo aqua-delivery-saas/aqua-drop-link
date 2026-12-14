@@ -9,3 +9,5 @@
 - [x] Open and highlight the linked order in the distributor panel.
 - [x] Restrict subscription records to owners and administrators while preserving public distributor availability.
 - [x] Bind logo uploads to the signed-in user's folder and verify both selected security fixes through policy assertions, API tests and a fresh scan; authenticated upload testing is unavailable for this external Supabase project.
+- [ ] Prepare and test D-API WhatsApp migration while preserving existing order messages and commercial recipients.
+- [ ] Configure D-API credentials and verify live sending after activation.
