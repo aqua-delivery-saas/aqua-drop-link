@@ -1,2 +1,4 @@
 Store only the distributor identity of a successfully created order in user-scoped localStorage (guest uses a separate key), because the recent-order shortcut must persist without exposing another account's choice.
 Distributor order deep links use `/distributor/orders?order=<order-id>` so notifications can open and highlight one order while preserving role protection.
+Public distributor queries use the scoped `get_orderable_distributor_ids` lookup rather than reading subscriptions, because only availability is public while billing records remain owner/admin-only.
+Logo uploads must use a folder matching the authenticated user ID, because storage write policies isolate each account without hiding public logos.

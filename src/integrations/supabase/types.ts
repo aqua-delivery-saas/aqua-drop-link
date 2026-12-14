@@ -921,6 +921,12 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      get_orderable_distributor_ids: {
+        Args: { p_city_id?: string; p_slug?: string }
+        Returns: {
+          distributor_id: string
+        }[]
+      }
       has_active_subscription: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {

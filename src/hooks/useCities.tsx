@@ -75,6 +75,11 @@ export function useDistributorsByCity(cityId: string | undefined) {
     queryFn: async () => {
       if (!cityId) return [];
 
+      const { data: available, error: availabilityError } = await supabase
+        .rpc('get_orderable_distributor_ids', { p_city_id: cityId });
+      if (availabilityError) throw availabilityError;
+      if (!available?.length) return [];
+
       // Only select public commercial fields (whatsapp and cnpj are intentionally public)
       // Filter by active subscription to hide distributors without confirmed subscription
       const { data, error } = await supabase
@@ -102,30 +107,15 @@ export function useDistributorsByCity(cityId: string | undefined) {
           meta_title,
           meta_description,
           business_hours (*),
-          products (*),
-          subscriptions!inner (
-            status,
-            expires_at
-          )
+          products (*)
         `)
         .eq('city_id', cityId)
         .eq('is_active', true)
-        .eq('subscriptions.status', 'active');
+        .in('id', available.map(item => item.distributor_id));
 
       if (error) throw error;
       
-      // Filter in JS to handle NULL expires_at as valid (no expiration set = valid)
-      // Normalize subscriptions: can be array (many-to-one) or object (one-to-one)
-      const now = new Date();
-      const validDistributors = data?.filter(d => {
-        const sub = Array.isArray(d.subscriptions) ? d.subscriptions[0] : d.subscriptions;
-        if (!sub) return false;
-        // NULL expires_at = subscription without expiration = valid
-        if (!sub.expires_at) return true;
-        return new Date(sub.expires_at) >= now;
-      }) || [];
-
-      return validDistributors;
+      return data || [];
     },
     enabled: !!cityId,
   });
@@ -136,6 +126,11 @@ export function useDistributorBySlug(slug: string) {
     queryKey: ['distributor-by-slug', slug],
     queryFn: async () => {
       if (!slug) return null;
+
+      const { data: available, error: availabilityError } = await supabase
+        .rpc('get_orderable_distributor_ids', { p_slug: slug });
+      if (availabilityError) throw availabilityError;
+      if (!available?.length) return null;
 
       // Only select public commercial fields (whatsapp and cnpj are intentionally public)
       // Filter by active subscription to hide distributors without confirmed subscription
@@ -168,29 +163,14 @@ export function useDistributorBySlug(slug: string) {
           business_hours (*),
           products (*),
           discount_rules (*),
-          loyalty_programs (*),
-          subscriptions!inner (
-            status,
-            expires_at
-          )
+          loyalty_programs (*)
         `)
         .eq('slug', slug)
         .eq('is_active', true)
-        .eq('subscriptions.status', 'active')
+        .in('id', available.map(item => item.distributor_id))
         .maybeSingle();
 
       if (error) throw error;
-      
-      // Validate expiration in JS to handle NULL expires_at as valid
-      // Normalize subscriptions: can be array (many-to-one) or object (one-to-one)
-      if (data) {
-        const sub = Array.isArray(data.subscriptions) ? data.subscriptions[0] : data.subscriptions;
-        if (!sub) return null;
-        // NULL expires_at = subscription without expiration = valid
-        if (sub.expires_at && new Date(sub.expires_at) < new Date()) {
-          return null; // Expired
-        }
-      }
       
       return data;
     },

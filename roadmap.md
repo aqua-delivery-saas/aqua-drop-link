@@ -7,5 +7,5 @@
 - [x] Connect customer notification bells to the real notification menu and remove the fixed counter.
 - [x] Add a direct order-panel link to distributor WhatsApp notifications.
 - [x] Open and highlight the linked order in the distributor panel.
-- [ ] Restrict subscription records to owners and administrators while preserving public distributor availability.
-- [ ] Bind logo uploads to the signed-in user's folder and verify both selected security fixes.
+- [x] Restrict subscription records to owners and administrators while preserving public distributor availability.
+- [x] Bind logo uploads to the signed-in user's folder and verify both selected security fixes through policy assertions, API tests and a fresh scan; authenticated upload testing is unavailable for this external Supabase project.
